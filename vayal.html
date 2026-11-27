@@ -1,0 +1,485 @@
+<title>Vayal Agri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Tamil:wght@500;700&display=swap">
+<style>
+/* Layout: sticky top nav over four hash-routed views (home, about, contact, reporting); wide editorial hero, season calendar as the signature element, tabular field-report log. */
+:root {
+  --bg: #F3F6F0;
+  --surface: #FFFFFF;
+  --fg: #15231A;
+  --muted: #56665B;
+  --line: #D5DFD2;
+  --green: #2F6B3A;
+  --green-soft: #DDEBD8;
+  --on-green: #FFFFFF;
+  --accent: #E3A21A;
+  --accent-ink: #3A2A00;
+  --bad: #B3402A;
+  --warn: #9A6A00;
+  --ok: #2F6B3A;
+  --font-display: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1A13; --surface: #16251B; --fg: #E8F0E6; --muted: #9DB0A2; --line: #27392D;
+    --green: #7FC48A; --green-soft: #1F3526; --on-green: #0F1A13; --accent: #E8B13A; --accent-ink: #2A1E00;
+    --bad: #F0907A; --warn: #E8B13A; --ok: #7FC48A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1A13; --surface: #16251B; --fg: #E8F0E6; --muted: #9DB0A2; --line: #27392D;
+  --green: #7FC48A; --green-soft: #1F3526; --on-green: #0F1A13; --accent: #E8B13A; --accent-ink: #2A1E00;
+  --bad: #F0907A; --warn: #E8B13A; --ok: #7FC48A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 12px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; }
+.brand span { font-family: var(--font-tamil); font-size: .85rem; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--muted); }
+nav a:hover { color: var(--fg); background: var(--green-soft); }
+nav a[aria-current="page"] { background: var(--green); color: var(--on-green); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; border: 2px solid var(--green); background: var(--green); color: var(--on-green); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--green); }
+.btn.small { padding: 6px 12px; font-size: .88rem; border-radius: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* hero */
+.hero { padding-block: 48px 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; }
+.hero > * { min-width: 0; }
+.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--accent) 62% 92%, transparent 92%); }
+.hero p.lead { font-size: 1.15rem; margin-block: 20px 28px; color: var(--muted); }
+.field { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); }
+
+section.block { padding-block: 40px; border-top: 1px solid var(--line); }
+.head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+/* season calendar */
+.scroll { overflow-x: auto; }
+.cal { min-width: 600px; display: grid; grid-template-columns: 96px repeat(12, 1fr); gap: 6px 2px; align-items: center; }
+.cal .m { text-align: center; font-size: .75rem; color: var(--muted); font-weight: 600; }
+.cal .name { font-weight: 600; font-size: .95rem; }
+.cal .bar-s { height: 26px; background: var(--green); border-radius: 6px; }
+.cal .bar-s.b { background: var(--accent); }
+.cal .bar-s.c { background: var(--green-soft); outline: 2px solid var(--green); outline-offset: -2px; }
+.cal .gridline { grid-column: 2 / -1; }
+
+/* services list */
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.svc > div { padding-block: 20px; border-bottom: 1px solid var(--line); min-width: 0; }
+.svc h3 { margin-bottom: 6px; }
+.svc p { color: var(--muted); }
+
+.cta { background: var(--green); color: var(--on-green); border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.cta p { color: inherit; opacity: .9; margin-top: 6px; }
+.cta .btn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* about */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.two > * { min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.steps li { padding-left: 16px; border-left: 3px solid var(--green); }
+.steps b { display: block; font-family: var(--font-display); font-size: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 12px; border-radius: 999px; background: var(--green-soft); font-size: .9rem; font-weight: 500; }
+
+/* forms */
+form { display: grid; gap: 16px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fields > * { min-width: 0; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+input, select, textarea { font: 400 1rem var(--font-body); color: var(--fg); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+textarea { min-height: 110px; resize: vertical; }
+.full { grid-column: 1 / -1; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0; }
+.contact-list { display: grid; gap: 14px; margin-top: 20px; }
+.contact-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.contact-item span.k { display: block; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.note { font-size: .9rem; color: var(--muted); }
+.out { margin-top: 4px; padding: 14px; border-radius: 10px; background: var(--green-soft); white-space: pre-wrap; font-size: .95rem; }
+
+/* reporting */
+.bars { display: grid; gap: 10px; }
+.bars .r { display: grid; grid-template-columns: 90px 1fr 28px; align-items: center; gap: 10px; font-size: .92rem; }
+.bars .track { height: 14px; background: var(--green-soft); border-radius: 7px; overflow: hidden; }
+.bars .fill { height: 100%; background: var(--green); border-radius: 7px; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: .93rem; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+td.num, th.num { text-align: right; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1.5px solid currentColor; }
+.pill.High { color: var(--bad); } .pill.Medium { color: var(--warn); } .pill.Low { color: var(--ok); }
+.tag { font-size: .7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.report-grid > * { min-width: 0; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; margin-top: 24px; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 820px) {
+  .hero, .two, .report-grid, .svc { grid-template-columns: 1fr; }
+  .svc { gap: 0; }
+}
+@media (max-width: 520px) {
+  .fields { grid-template-columns: 1fr; }
+  .cta { padding: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .15s; }
+  .btn:hover { transform: translateY(-1px); }
+}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><b>Vayal Agri</b><span>உழவு</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#reporting" data-nav="reporting">Reporting</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div id="view-home" data-view="home">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Farm planning &amp; field monitoring</p>
+      <h1 style="margin-top:12px">Healthier fields, planned <em>season by season</em>.</h1>
+      <p class="lead">Vayal Agri helps small and mid-size farms time their sowing, catch pest and water problems early, and sell the harvest at a fair price.</p>
+      <div class="row">
+        <a class="btn" href="#reporting">Report a field issue</a>
+        <a class="btn ghost" href="#contact">Talk to us</a>
+      </div>
+    </div>
+    <svg class="field" viewBox="0 0 400 320" role="img" aria-label="Illustration of paddy field rows under a low sun">
+      <rect width="400" height="320" fill="var(--green-soft)"/>
+      <circle cx="300" cy="90" r="38" fill="var(--accent)"/>
+      <path d="M0 150 Q100 120 200 140 T400 130 V320 H0Z" fill="var(--green)" opacity=".35"/>
+      <g fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round">
+        <path d="M-10 190 Q100 160 200 180 T410 170" opacity=".55"/>
+        <path d="M-10 215 Q100 185 200 205 T410 195" opacity=".7"/>
+        <path d="M-10 243 Q100 213 200 233 T410 223" opacity=".85"/>
+        <path d="M-10 275 Q100 245 200 265 T410 255"/>
+        <path d="M-10 307 Q100 277 200 297 T410 287"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Cauvery delta paddy calendar</p>
+        <h2>Know which season you are sowing for</h2>
+        <p class="muted">Typical sowing-to-harvest windows for the three paddy seasons. Exact dates shift with canal release and rainfall.</p>
+      </div>
+      <div class="scroll">
+        <div class="cal" role="img" aria-label="Kuruvai runs June to September. Samba runs August to January. Thaladi runs September to February.">
+          <div></div>
+          <div class="m">Jan</div><div class="m">Feb</div><div class="m">Mar</div><div class="m">Apr</div><div class="m">May</div><div class="m">Jun</div><div class="m">Jul</div><div class="m">Aug</div><div class="m">Sep</div><div class="m">Oct</div><div class="m">Nov</div><div class="m">Dec</div>
+
+          <div class="name">Kuruvai</div>
+          <div class="bar-s" style="grid-column: 7 / 11"></div>
+
+          <div class="name">Samba</div>
+          <div class="bar-s b" style="grid-column: 2 / 3; grid-row: 4; margin-left:0"></div>
+          <div class="bar-s b" style="grid-column: 9 / 14; grid-row: 4"></div>
+
+          <div class="name">Thaladi</div>
+          <div class="bar-s c" style="grid-column: 2 / 4; grid-row: 5"></div>
+          <div class="bar-s c" style="grid-column: 10 / 14; grid-row: 5"></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:12px">Samba and Thaladi bars wrap across the year end: they start in late year and finish in January or February.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we help with</p>
+        <h2>Three jobs, done on the field</h2>
+      </div>
+      <div class="svc">
+        <div><h3>Soil and water advice</h3><p>Soil test readings turned into a fertiliser plan per acre, plus guidance on irrigation timing when canal water is short.</p></div>
+        <div><h3>Pest and disease watch</h3><p>Farmers report symptoms from the field. We group reports by village so a brown planthopper outbreak is spotted before it spreads.</p></div>
+        <div><h3>Market linkage</h3><p>Daily mandi price notes and a list of buyers who pay per quintal on pickup, so you are not forced to sell at the gate.</p></div>
+        <div><h3>Seed and input planning</h3><p>Variety suggestions by season and soil, ordered in bulk by village groups to bring the cost per kg down.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-block:16px 24px">
+    <div class="cta">
+      <div><h2>Seeing something odd in your field?</h2><p>Send a report in under a minute. We read every one.</p></div>
+      <a class="btn" href="#reporting">Open the report form</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="view-about" data-view="about" hidden>
+  <div class="wrap" style="padding-block:48px">
+    <p class="eyebrow">About Vayal Agri</p>
+    <h1 style="margin-top:12px;max-width:16ch">A farm help desk that works at field speed</h1>
+    <p style="margin-top:20px;font-size:1.1rem;color:var(--muted)">Vayal means field in Tamil. We started from a simple problem: by the time a crop problem reaches an expert, the damage is usually done. Vayal Agri puts reporting, advice and market information in one place so farmers and field officers see the same picture.</p>
+  </div>
+  <section class="block">
+    <div class="wrap two">
+      <div>
+        <h2 style="margin-bottom:20px">How we work</h2>
+        <ol class="steps">
+          <li><b>Farmers report</b>Crop, acres, growth stage and the problem seen, in a short form.</li>
+          <li><b>We cluster</b>Reports from nearby villages are grouped, so a pattern shows up quickly.</li>
+          <li><b>Advice goes back</b>A field officer replies with a specific action: spray, drain, wait or visit.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 style="margin-bottom:20px">Where we work</h2>
+        <p class="muted" style="margin-bottom:16px">Starting with paddy, groundnut and sugarcane growers in the delta region.</p>
+        <div class="chips">
+          <span class="chip">Thanjavur</span><span class="chip">Tiruvarur</span><span class="chip">Nagapattinam</span><span class="chip">Mayiladuthurai</span><span class="chip">Pudukkottai</span>
+        </div>
+        <h3 style="margin-top:32px;margin-bottom:10px">Crops covered</h3>
+        <div class="chips"><span class="chip">Paddy</span><span class="chip">Groundnut</span><span class="chip">Sugarcane</span><span class="chip">Black gram</span><span class="chip">Banana</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div id="view-contact" data-view="contact" hidden>
+  <div class="wrap" style="padding-block:48px">
+    <p class="eyebrow">Contact</p>
+    <h1 style="margin-top:12px">Talk to the field desk</h1>
+    <p style="margin-top:16px;color:var(--muted)">Call or message us during working hours. Or write your question below and copy it into WhatsApp or email.</p>
+    <div class="two" style="margin-top:32px">
+      <div class="panel">
+        <h3>Reach us</h3>
+        <div class="contact-list">
+          <div class="contact-item"><div><span class="k">Phone</span><span id="c-phone">+91 90000 00000</span></div><button class="btn ghost small" data-copy="c-phone">Copy</button></div>
+          <div class="contact-item"><div><span class="k">Email</span><span id="c-mail">hello@vayalagri.example</span></div><button class="btn ghost small" data-copy="c-mail">Copy</button></div>
+          <div class="contact-item"><div><span class="k">Office</span><span>Main Road, Thanjavur, Tamil Nadu</span></div></div>
+          <div class="contact-item" style="border:0"><div><span class="k">Hours</span><span>Mon to Sat, 9:00 am to 5:30 pm IST</span></div></div>
+        </div>
+        <p class="note" style="margin-top:8px">These contact details are placeholders. Replace them with your real ones.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:16px">Write your question</h3>
+        <form id="contact-form">
+          <div class="fields">
+            <label for="cf-name">Your name<input id="cf-name" required autocomplete="name"></label>
+            <label for="cf-village">Village<input id="cf-village" required></label>
+            <label class="full" for="cf-topic">Topic
+              <select id="cf-topic"><option>Soil and water advice</option><option>Pest or disease</option><option>Market prices</option><option>Seed and inputs</option><option>Something else</option></select>
+            </label>
+            <label class="full" for="cf-msg">Message<textarea id="cf-msg" required></textarea></label>
+          </div>
+          <button class="btn" type="submit">Prepare message</button>
+        </form>
+        <div id="cf-out" hidden>
+          <div class="out" id="cf-text"></div>
+          <div class="row" style="margin-top:10px"><button class="btn small" id="cf-copy" type="button">Copy message</button></div>
+          <p class="note" style="margin-top:8px">This page does not send messages. Copy the text and send it by WhatsApp or email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORTING -->
+<div id="view-reporting" data-view="reporting" hidden>
+  <div class="wrap" style="padding-block:48px 24px">
+    <p class="eyebrow">Field reporting</p>
+    <h1 style="margin-top:12px">Report what you see in the field</h1>
+    <p style="margin-top:16px;color:var(--muted)">Fill the form and the report appears in the log below. Reports are saved in this browser only.</p>
+  </div>
+  <div class="wrap report-grid" style="padding-bottom:24px">
+    <div class="panel">
+      <h3 style="margin-bottom:16px">New field report</h3>
+      <form id="report-form">
+        <div class="fields">
+          <label for="r-village">Village<input id="r-village" required></label>
+          <label for="r-crop">Crop
+            <select id="r-crop"><option>Paddy</option><option>Groundnut</option><option>Sugarcane</option><option>Black gram</option><option>Banana</option></select>
+          </label>
+          <label for="r-area">Area affected (acres)<input id="r-area" type="number" min="0.1" step="0.1" required inputmode="decimal"></label>
+          <label for="r-stage">Growth stage
+            <select id="r-stage"><option>Nursery</option><option>Tillering</option><option>Flowering</option><option>Grain filling</option><option>Pre-harvest</option></select>
+          </label>
+          <label for="r-issue">Problem
+            <select id="r-issue"><option>Pest</option><option>Disease</option><option>Water</option><option>Weather</option><option>Nutrient</option></select>
+          </label>
+          <label for="r-sev">Severity
+            <select id="r-sev"><option>Low</option><option selected>Medium</option><option>High</option></select>
+          </label>
+          <label class="full" for="r-notes">What did you see?<textarea id="r-notes" placeholder="Example: brown patches spreading from the bund side after the rain"></textarea></label>
+        </div>
+        <button class="btn" type="submit">Submit report</button>
+        <p class="note" id="r-status" role="status"></p>
+      </form>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:4px">Reports by problem</h3>
+      <p class="note" style="margin-bottom:16px" id="r-total"></p>
+      <div class="bars" id="r-bars"></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:32px">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3>Report log</h3>
+        <button class="btn ghost small" id="r-clear" type="button">Remove my reports</button>
+      </div>
+      <p class="note" style="margin-bottom:12px">Rows tagged Example are sample data. They are not real field reports.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Village</th><th>Crop</th><th class="num">Acres</th><th>Problem</th><th>Severity</th></tr></thead>
+          <tbody id="r-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">Vayal Agri. Sample website content: contact details and report examples are placeholders.</div></footer>
+
+<script>
+(function () {
+  var VIEWS = ["home", "about", "contact", "reporting"];
+  function show() {
+    var name = (location.hash || "").slice(1);
+    if (VIEWS.indexOf(name) < 0) name = "home";
+    VIEWS.forEach(function (v) {
+      document.getElementById("view-" + v).hidden = v !== name;
+    });
+    document.querySelectorAll("nav a").forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+
+  /* copy helper */
+  function copyText(text, btn) {
+    var label = btn.textContent;
+    function done(ok) { btn.textContent = ok ? "Copied" : "Select and copy"; setTimeout(function () { btn.textContent = label; }, 1600); }
+    try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); }
+    catch (e) { done(false); }
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () { copyText(document.getElementById(b.getAttribute("data-copy")).textContent, b); });
+  });
+
+  /* contact form */
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = "Hello Vayal Agri team,\n\nName: " + document.getElementById("cf-name").value +
+      "\nVillage: " + document.getElementById("cf-village").value +
+      "\nTopic: " + document.getElementById("cf-topic").value +
+      "\n\n" + document.getElementById("cf-msg").value;
+    document.getElementById("cf-text").textContent = t;
+    document.getElementById("cf-out").hidden = false;
+  });
+  document.getElementById("cf-copy").addEventListener("click", function (e) {
+    copyText(document.getElementById("cf-text").textContent, e.currentTarget);
+  });
+
+  /* reporting */
+  var KEY = "vayal-reports";
+  var ISSUES = ["Pest", "Disease", "Water", "Weather", "Nutrient"];
+  var EXAMPLES = [
+    { date: "20 Nov 2026", village: "Papanasam", crop: "Paddy", area: 2.5, issue: "Pest", sev: "High", ex: true },
+    { date: "18 Nov 2026", village: "Orathanadu", crop: "Paddy", area: 1.2, issue: "Water", sev: "Medium", ex: true },
+    { date: "15 Nov 2026", village: "Kumbakonam", crop: "Sugarcane", area: 3.0, issue: "Nutrient", sev: "Low", ex: true },
+    { date: "12 Nov 2026", village: "Papanasam", crop: "Paddy", area: 0.8, issue: "Disease", sev: "Medium", ex: true },
+    { date: "09 Nov 2026", village: "Pattukkottai", crop: "Groundnut", area: 1.5, issue: "Weather", sev: "Low", ex: true }
+  ];
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  var mine = load();
+
+  function cell(tr, text, cls) { var td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+  function render() {
+    var all = mine.concat(EXAMPLES);
+    var body = document.getElementById("r-body");
+    body.textContent = "";
+    all.forEach(function (r) {
+      var tr = document.createElement("tr");
+      cell(tr, r.date);
+      var v = cell(tr, r.village);
+      if (r.ex) { var t = document.createElement("span"); t.className = "tag"; t.textContent = "Example"; v.appendChild(t); }
+      cell(tr, r.crop);
+      cell(tr, Number(r.area).toFixed(1), "num");
+      cell(tr, r.issue);
+      var s = document.createElement("td"); var p = document.createElement("span");
+      p.className = "pill " + r.sev; p.textContent = r.sev; s.appendChild(p); tr.appendChild(s);
+      body.appendChild(tr);
+    });
+    var counts = {}; ISSUES.forEach(function (i) { counts[i] = 0; });
+    all.forEach(function (r) { if (counts[r.issue] !== undefined) counts[r.issue]++; });
+    var max = Math.max.apply(null, ISSUES.map(function (i) { return counts[i]; })) || 1;
+    var bars = document.getElementById("r-bars"); bars.textContent = "";
+    ISSUES.forEach(function (i) {
+      var row = document.createElement("div"); row.className = "r";
+      var l = document.createElement("span"); l.textContent = i;
+      var tr = document.createElement("div"); tr.className = "track";
+      var f = document.createElement("div"); f.className = "fill"; f.style.width = (counts[i] / max * 100) + "%"; tr.appendChild(f);
+      var n = document.createElement("span"); n.textContent = counts[i]; n.style.textAlign = "right";
+      row.appendChild(l); row.appendChild(tr); row.appendChild(n); bars.appendChild(row);
+    });
+    document.getElementById("r-total").textContent = all.length + " reports (" + mine.length + " yours, " + EXAMPLES.length + " examples)";
+    document.getElementById("r-clear").hidden = mine.length === 0;
+  }
+  document.getElementById("report-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new Date();
+    var date = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    mine.unshift({
+      date: date,
+      village: document.getElementById("r-village").value.trim(),
+      crop: document.getElementById("r-crop").value,
+      area: parseFloat(document.getElementById("r-area").value),
+      issue: document.getElementById("r-issue").value,
+      sev: document.getElementById("r-sev").value
+    });
+    save(mine);
+    render();
+    e.target.reset();
+    document.getElementById("r-status").textContent = "Report added to the log. It is saved in this browser only and has not been sent to anyone.";
+  });
+  document.getElementById("r-clear").addEventListener("click", function () {
+    mine = []; save(mine); render();
+    document.getElementById("r-status").textContent = "Your reports were removed.";
+  });
+  render();
+})();
+</script>
